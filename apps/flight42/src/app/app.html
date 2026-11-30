@@ -8,7 +8,12 @@
 
     <div class="content" role="main">
 
-      <h1>Hello World!</h1>
+      <h1>{{ title() }}</h1>
+
+      <button
+        (click)="changeTitle()"
+        class="btn btn-default"
+      >Change Title</button>
 
     </div>
 
