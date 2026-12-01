@@ -9,6 +9,9 @@ import { FlightService } from './flight.service';
   imports: [DatePipe, FormField, FormRoot],
   templateUrl: './flight-search.html',
   styleUrl: './flight-search.scss',
+  providers: [
+    FlightService
+  ]
 })
 export class FlightSearch {
   private readonly flightService = inject(FlightService);
@@ -31,6 +34,9 @@ export class FlightSearch {
 
   protected readonly flightsResource = this.flightService.createFlightResource(this.query);
 
+  constructor() {
+    setTimeout(() => this.flightService.airportName.set('GRZ'), 3_000);
+  }
   protected search(): void {
     const from = this.searchModel().from.trim();
     const to = this.searchModel().to.trim();

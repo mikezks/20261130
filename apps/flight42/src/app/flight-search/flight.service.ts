@@ -1,15 +1,19 @@
-import { inject, ResourceRef, Service, Signal } from '@angular/core';
+import { inject, ResourceRef, Service, signal, Signal } from '@angular/core';
 import { Flight, FlightFilter } from '../model/flight';
 import { HttpClient, httpResource } from '@angular/common/http';
 import { firstValueFrom, Observable } from 'rxjs';
+import { BASE_URL } from '../app.provider';
 
 @Service()
 export class FlightService {
   private readonly http = inject(HttpClient);
+  private readonly baseUrl = inject(BASE_URL);
+
+  airportName = signal('VIE');
 
   save(flight: Flight): Observable<Flight> {
     return this.http.post<Flight>(
-      'https://demo.angulararchitects.io/api/flight',
+      this.baseUrl + '/flight',
       flight
     );
   }
@@ -24,7 +28,7 @@ export class FlightService {
     return httpResource<Flight[]>(() =>
       query()
         ? {
-          url: 'https://demo.angulararchitects.io/api/flight',
+          url: `${ this.baseUrl }/flight`,
           params: { ...query() } }
         : undefined
     , { defaultValue: [] });
