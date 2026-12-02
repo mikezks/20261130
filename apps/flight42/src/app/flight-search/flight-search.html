@@ -47,7 +47,10 @@
           [item]="flight"
           [selected]="basket()[flight.id]"
           (selectedChange)="updateBasket(flight.id, $event)"
-        />
+        >
+          <p>Find all flight details here.</p>
+          <h4 class="sub-headline">Premium Flight</h4>
+        </app-flight-card>
       </div>
     }
   </div>

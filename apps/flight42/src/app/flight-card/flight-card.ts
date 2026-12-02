@@ -16,11 +16,13 @@ import { DatePipe } from '@angular/common';
         <h2 class="card-title">
           {{ item().from }} - {{ item().to }}
         </h2>
+        <ng-content select=".sub-headline" />
       </div>
 
       <div class="card-body">
         <p>Flight No: {{ item().id }}</p>
         <p>Date: {{ item().date | date:'dd.MM.yyyy HH:mm' }}</p>
+        <ng-content />
         <div class="form-group">
           <button
             (click)="toggleSelection()"
