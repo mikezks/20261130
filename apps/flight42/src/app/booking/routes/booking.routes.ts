@@ -5,7 +5,7 @@ import { FlightSearch } from "../features/flight-search/flight-search";
 
 export const bookingRoutes: Routes = [
   {
-    path: 'booking',
+    path: '',
     children: [
       {
         path: '',
@@ -33,3 +33,5 @@ export const bookingRoutes: Routes = [
     ]
   }
 ];
+
+export default bookingRoutes;

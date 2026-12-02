@@ -13,7 +13,10 @@ export const appRoutes: Routes = [
     path: 'home',
     component: Home
   },
-  ...bookingRoutes,
+  {
+    path: 'booking',
+    loadChildren: () => import('./booking/routes/booking.routes')
+  },
   {
     path: '**',
     redirectTo: '/home'
