@@ -15,6 +15,6 @@ export const initialFlight: Flight = {
   id: 0,
   from: '',
   to: '',
-  date: '',
+  date: new Date().toISOString(),
   delayed: false,
 };

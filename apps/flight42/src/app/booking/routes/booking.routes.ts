@@ -25,7 +25,7 @@ export const bookingRoutes: Routes = [
             component: FlightSearch
           },
           {
-            path: 'edit',
+            path: 'edit/:id',
             component: FlightEdit
           },
         ]
